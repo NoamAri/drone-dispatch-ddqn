@@ -1,11 +1,11 @@
-# Regime 2 — no hard floor + soft empty-hub penalty (-30) · 20 km range · 1 h charge
+# Regime 2 - no hard floor + soft empty-hub penalty (-30) · 20 km range · 1 h charge
 
 Replaces the hard floor with a soft one: hubs *may* empty, but each empty hub costs -30/slot, so good
 distribution must be *learned* rather than guaranteed.
 
-## Run it (after `bash ../../setup.sh` once)
-```bash
-bash run.sh
+## Run it (from the repo root, after the one-time setup in the main README)
+```
+python run.py stage2 regime2
 ```
 
 ## Expected result (5 seeds x 4 days)

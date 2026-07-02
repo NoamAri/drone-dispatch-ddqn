@@ -1,9 +1,9 @@
 """
-train.py (movable version) — train the Double DQN agent on the free-roaming env.
+train.py (movable version) - train the Double DQN agent on the free-roaming env.
 
 INCLUDED FOR REFERENCE. The trained models are already shipped in each regime folder,
 so nothing here needs to run to reproduce the results. Retraining requires the training
-orders CSV (~9 weekdays of data, not shipped — see the README) and about an hour per
+orders CSV (~9 weekdays of data, not shipped - see the README) and about an hour per
 seed on a laptop CPU.
 
 Same loop as the fixed-base version, reading the movable config (82 actions,

@@ -1,5 +1,5 @@
 """
-diagnostics_ceiling.py — is ~70% the real performance ceiling?
+diagnostics_ceiling.py - is ~70% the real performance ceiling?
 
 Analysis only, no training. Runs battery-aware greedy on the held-out test day and logs, per slot,
 the fleet state and expiries, then splits expired orders into:
@@ -98,4 +98,4 @@ if __name__ == "__main__":
     ps.to_csv(C.RESULTS / "ceiling_per_slot.csv", index=False)
     print(f"\nper-slot log -> {C.RESULTS/'ceiling_per_slot.csv'}")
     verdict = "H0 (capacity wall)" if avoidable / max(1, total_exp) < 0.10 else "H1 (real headroom)"
-    print(f"\nVERDICT: {verdict}  — avoidable share = {100*avoidable/max(1,total_exp):.1f}%")
+    print(f"\nVERDICT: {verdict}  - avoidable share = {100*avoidable/max(1,total_exp):.1f}%")

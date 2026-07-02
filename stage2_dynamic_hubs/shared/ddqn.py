@@ -1,5 +1,5 @@
 """
-ddqn.py (movable version) — Double DQN agent.
+ddqn.py (movable version) - Double DQN agent.
 
 Identical design to the fixed-base agent; the only difference is the output size
 (N_ACTIONS = 82 instead of 10), which the constructor takes as an argument.

@@ -4,13 +4,13 @@
 
 # 0. The goal
 
-We took **COX** (Liu, Li & Wu, 2022) — a Double-DQN taxi-dispatch policy that beats greedy heuristics by
-**repositioning idle vehicles toward demand that is about to appear** — and asked a single question:
+We took **COX** (Liu, Li & Wu, 2022) - a Double-DQN taxi-dispatch policy that beats greedy heuristics by
+**repositioning idle vehicles toward demand that is about to appear** - and asked a single question:
 
 > Does that idea transfer to **battery-constrained drone delivery** on real city data, and can the learned
 > agent beat a greedy baseline?
 
-The honest answer, after about a dozen controlled experiments, is **no — and we now understand exactly
+The honest answer, after about a dozen controlled experiments, is **no - and we now understand exactly
 why.** This document tells the whole story: every step, what changed, what the result was, and the
 conclusion at each stage.
 
@@ -26,14 +26,14 @@ We built a custom simulator: a fleet of drones based at warehouse hubs across Ma
 over a 288-slot day, a battery that drains per km and recharges while idle, and a central dispatcher
 (the agent) that decides, for each order, which drone serves it and where it finishes.
 
-The orders are **real NYC taxi dropoffs (January 2024), 20% sample** — about 18,500 orders/day, the real
+The orders are **real NYC taxi dropoffs (January 2024), 20% sample** - about 18,500 orders/day, the real
 intraday demand curve preserved. The crucial property of this real data, which drives the whole story:
 
 ![Real Manhattan demand. The busy core (Midtown) is bright at every hour and never moves.](images/manhattan_map.png)
 
 **Demand is spatially stationary.** Midtown is the busiest area in the morning, afternoon, and evening
 alike. The *volume* changes through the day, but the *location* barely does (morning-to-evening spatial
-correlation ~0.87). Remember this — it is why greedy is so hard to beat.
+correlation ~0.87). Remember this - it is why greedy is so hard to beat.
 
 We implemented **Double DQN from scratch** (not a library DQN, which is not Double DQN), and validated
 everything the way the course requires: **5 random seeds x 4 held-out days, mean +/- std**, against
@@ -46,14 +46,14 @@ greedy and random baselines.
 The first formulation forced every drone to return to its **own** home hub. The fleet can never
 reposition, so the only decision is which drone serves each order.
 
-**Result: DDQN ties greedy.** It never beat it. A fleet-size sweep showed why — the binding constraint is
+**Result: DDQN ties greedy.** It never beat it. A fleet-size sweep showed why - the binding constraint is
 capacity, not policy:
 
 ![Fixed-base ceiling: served % is set by fleet size, not the dispatch policy.](images/capacity_ceiling.png)
 
 8 drones/hub -> ~70%, 12 -> ~94%, 20 -> ~100%, for any policy. **Conclusion:** with no repositioning
 lever, a myopic "nearest" rule is already near-optimal. This motivated giving the fleet the ability to
-move — COX's actual mechanism.
+move - COX's actual mechanism.
 
 ---
 
@@ -140,11 +140,11 @@ We tested it on a clean 4-hub Manhattan layout with the moving demand:
 - **9-hub tuned, delivery-only reward:** DDQN 56.8, greedy 60.5 -> **loses -3.7**.
 
 And the learning curves revealed the deeper problem: with the planning reward on, **the agent learned its
-way DOWN** — best while still exploring, worse once it followed its own policy. The "planning" reward was
+way DOWN** - best while still exploring, worse once it followed its own policy. The "planning" reward was
 paying it to reposition, and repositioning costs throughput. (A behavioral probe confirmed it: the
-trained agent kept the fleet on lower battery with fewer ready drones — exactly the served-% gap.)
+trained agent kept the fleet on lower battery with fewer ready drones - exactly the served-% gap.)
 
-Turning the planning reward off stopped the decline but did **not** make it beat greedy — it plateaued at
+Turning the planning reward off stopped the decline but did **not** make it beat greedy - it plateaued at
 random level, ~4 below greedy. **Conclusion:** it is not the network, the reward, or the action space.
 The agent robustly cannot beat greedy.
 
@@ -164,7 +164,7 @@ To see the failure starkly, we shrank to **2 hubs** (Central on Midtown + North)
 With the original full source+dest action space under 4-hour charge, the agent can pick a bad *source*
 (pull from North to serve Central); those long trips drain the fleet faster than it recharges, so few
 drones stay flight-capable and served collapses. **Conclusion:** given enough rope, the per-order agent
-does not just fail to beat greedy — it destroys its own ability to operate.
+does not just fail to beat greedy - it destroys its own ability to operate.
 
 ---
 
@@ -176,11 +176,11 @@ failure is **structural**, a mismatch between the method and the problem:
 1. **The problem is throughput-bound.** Served % is capped by how many deliveries the fleet can
    physically do. Greedy's "serve nearest, return nearest" maximizes throughput, so it is near-optimal.
 2. **The only lever the agent has, repositioning, usually costs throughput.** Sending a drone to a
-   farther hub ties it up longer and (under slow charge) drains battery, serving fewer orders — even
+   farther hub ties it up longer and (under slow charge) drains battery, serving fewer orders - even
    when it correctly anticipates the moving hotspot.
 3. **The learning signal for that decision is too weak,** so value learning converges to ~random quality,
    below greedy.
-4. **The planning reward backfired** — it paid for the repositioning that hurt, so the agent learned to
+4. **The planning reward backfired** - it paid for the repositioning that hurt, so the agent learned to
    do more of it (declining curves, battery collapse).
 
 And COX has more freedom than our drones ever did. **Its taxis can reposition to anywhere demand is
@@ -197,7 +197,7 @@ in its action space.
 
 This is a **robust, reproducible negative result**, exactly what the rubric calls excellent: reproduced
 across 9 hubs and 2 hubs, real and synthetic moving demand, 1 h and 4 h charge, abundant and scarce
-fleets, and every architecture variant — each with a mechanism we verified (probes, learning curves,
+fleets, and every architecture variant - each with a mechanism we verified (probes, learning curves,
 battery economics).
 
 The only thing likely to truly beat greedy is a **different formulation**: a periodic fleet-level /

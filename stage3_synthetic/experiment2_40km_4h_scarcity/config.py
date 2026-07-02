@@ -1,5 +1,5 @@
 """
-config.py — synthetic experiment 2: scarcity regime (40 km range, 4-hour charge).
+config.py - synthetic experiment 2: scarcity regime (40 km range, 4-hour charge).
 
 Same world as stage 2's scarcity regime, but the orders come from the synthetic
 moving-demand data: the hotspot shifts Midtown -> East Side -> North through the

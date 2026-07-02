@@ -1,5 +1,5 @@
 """
-config.py — synthetic experiment 1: abundant regime (20 km range, 1-hour charge).
+config.py - synthetic experiment 1: abundant regime (20 km range, 1-hour charge).
 
 Same world as stage 2's abundant regime, but the orders come from the synthetic
 moving-demand data: the hotspot shifts Midtown -> East Side -> North through the

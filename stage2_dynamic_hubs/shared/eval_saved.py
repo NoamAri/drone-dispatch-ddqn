@@ -1,14 +1,21 @@
 """
-eval_saved.py — load the 5 saved DDQN models for ONE experiment and reproduce its results.
+eval_saved.py - load the 5 saved DDQN models for ONE experiment and reproduce its results.
 
 No training. Evaluates each seed model on the held-out days at eps=0, plus the baselines
 (greedy-return-nearest, greedy-return-source, random x5 seeds), and prints a mean +/- std
 table and a Welch t significance test. The experiment is selected entirely by which folder's
-config.py is on the path (its run.sh sets that up), so this one script serves every
+config.py is on the path (run.py sets that up), so this one script serves every
 regime/experiment folder in stages 2 and 3.
 
-Run it via the experiment's run.sh, or:  PYTHONPATH=".:../shared" python ../shared/eval_saved.py
+Run it via `python run.py` at the repo root, or directly from an experiment folder:
+    PYTHONPATH=".:../shared" python ../shared/eval_saved.py
+
+Options (used by the visual app for a fast preview; defaults reproduce the full grid):
+    --seeds 0            evaluate only these seed models
+    --days 1             use only the first N held-out days
+    --random-seeds 0     random-baseline seeds to run
 """
+import argparse
 import csv
 import math
 import numpy as np
@@ -19,8 +26,6 @@ from drone_env import DroneDeliveryEnv
 from ddqn import DoubleDQNAgent
 from baselines import GreedyReturnSource, GreedyReturnNearest, Random
 
-SEEDS = [0, 1, 2, 3, 4]
-RANDOM_SEEDS = [0, 1, 2, 3, 4]
 PEAK = range(17, 21)
 
 
@@ -57,11 +62,21 @@ def welch_t(a, b):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
+    ap.add_argument("--days", type=int, default=None, help="use only the first N held-out days")
+    ap.add_argument("--random-seeds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
+    args = ap.parse_args()
+    SEEDS = args.seeds
+    RANDOM_SEEDS = args.random_seeds
+
     charge_h = 100.0 / C.CHARGE_RATE_PCT_PER_SLOT * C.SLOT_MIN / 60.0
     print("=" * 70)
     print(f"REGIME: floor={C.COVERAGE_FLOOR}  empty_penalty={C.EMPTY_HUB_PENALTY}  "
           f"range={C.BATTERY_RANGE_KM:.0f}km  charge={charge_h:.1f}h  cap={C.HUB_CAPACITY}")
     days = load_days()
+    if args.days:
+        days = days[:args.days]
     print(f"Eval: {len(SEEDS)} saved seeds x {len(days)} held-out days (eps=0), "
           f"{C.N_DRONES} drones, 20% demand.")
     print("=" * 70)
@@ -69,6 +84,14 @@ def main():
     rows = []
     ddqn_vals, gnear, gsrc, rnd = [], [], [], []
     ddqn_by_day = {d: [] for d, _ in days}
+
+    total_runs = len(SEEDS) * len(days) + 2 * len(days) + len(RANDOM_SEEDS) * len(days)
+    done_runs = 0
+
+    def tick(label, m):
+        nonlocal done_runs
+        done_runs += 1
+        print(f"  [{done_runs:2d}/{total_runs}] {label:38s} served {m['served_pct']:5.1f}%", flush=True)
 
     for sd in SEEDS:
         p = C.MODELS / f"ddqn_seed{sd}.pth"
@@ -79,6 +102,7 @@ def main():
         ag.load(p)
         for dname, ddf in days:
             m = eval_policy(ddf, make_ddqn(ag))
+            tick(f"DDQN seed {sd} on {dname}", m)
             ddqn_vals.append(m["served_pct"])
             ddqn_by_day[dname].append(m["served_pct"])
             rows.append(["DDQN", sd, dname, m["served_pct"], m["peak_served_pct"], m["stranded"], m["revenue"]])
@@ -87,12 +111,14 @@ def main():
         for name, cls, store in [("greedy-return-nearest", GreedyReturnNearest, gnear),
                                  ("greedy-return-source", GreedyReturnSource, gsrc)]:
             m = eval_policy(ddf, cls())
+            tick(f"{name} on {dname}", m)
             store.append(m["served_pct"])
             rows.append([name, "", dname, m["served_pct"], m["peak_served_pct"], m["stranded"], m["revenue"]])
 
     for sd in RANDOM_SEEDS:
         for dname, ddf in days:
             m = eval_policy(ddf, Random(seed=sd))
+            tick(f"random seed {sd} on {dname}", m)
             rnd.append(m["served_pct"])
             rows.append(["random", sd, dname, m["served_pct"], m["peak_served_pct"], m["stranded"], m["revenue"]])
 

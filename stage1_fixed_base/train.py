@@ -1,8 +1,8 @@
 """
-train.py — train the Double DQN agent from scratch.
+train.py - train the Double DQN agent from scratch.
 
 NOTE: the trained models are already shipped in models/, so running this is NOT needed
-to reproduce the results — evaluate.py works out of the box. Retraining also requires
+to reproduce the results - evaluate.py works out of the box. Retraining also requires
 data/train_orders.csv (see the README for how to rebuild it with data_prep.py).
 
 One decision = one step. Episodes rotate over the 9 training days. After a warm-up the

@@ -1,5 +1,5 @@
 """
-engine.py — the pure simulation engine (plain Python, no RL here).
+engine.py - the pure simulation engine (plain Python, no RL here).
 
 World rules it implements:
   - time advances in 5-minute slots, 288 per day (one day = one episode)
@@ -12,7 +12,7 @@ World rules it implements:
   - an order that sits unserved for 6 slots (30 min) expires at a small penalty
   - rewards: +10 delivery, -0.5/km flown, +1 safe return, -5 expiry, -50 stranding
 
-The engine does NOT build a state vector or define the action encoding — that is the
+The engine does NOT build a state vector or define the action encoding - that is the
 Gymnasium wrapper's job (drone_env.py). A policy interacts with the engine through
 pending_orders(), available_by_hub(), and step().
 """

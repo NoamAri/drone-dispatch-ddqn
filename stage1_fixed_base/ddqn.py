@@ -1,5 +1,5 @@
 """
-ddqn.py — the Double DQN agent.
+ddqn.py - the Double DQN agent.
 
 Three pieces:
   QNetwork        : MLP  state_dim -> 128 -> 128 -> n_actions

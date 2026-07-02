@@ -1,11 +1,11 @@
-# Regime 3 — no floor + empty penalty (-30) · 40 km range · 4 h charge  (SCARCITY)
+# Regime 3 - no floor + empty penalty (-30) · 40 km range · 4 h charge  (SCARCITY)
 
 The key regime. Slow 4-hour charging makes *ready* drones scarce, so the dispatch decision finally
 matters. (40 km range ensures battery distance isn't the limiter, isolating scarcity as the cause.)
 
-## Run it (after `bash ../../setup.sh` once)
-```bash
-bash run.sh
+## Run it (from the repo root, after the one-time setup in the main README)
+```
+python run.py stage2 regime3
 ```
 
 ## Expected result (5 seeds x 4 days)

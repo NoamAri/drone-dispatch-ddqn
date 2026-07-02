@@ -1,5 +1,5 @@
 """
-baselines.py — non-learning reference policies.
+baselines.py - non-learning reference policies.
 
 Each policy is a callable: policy(env) -> action (0..N_HUBS-1 = dispatch from that hub,
 or WAIT_ACTION). They read the current order + fleet state from the env and decide one

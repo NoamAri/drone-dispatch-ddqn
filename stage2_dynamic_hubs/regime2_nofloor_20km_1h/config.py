@@ -1,5 +1,5 @@
 """
-config.py — REGIME 2: no hard floor + soft empty-hub penalty (-30), 20 km range, 1-hour charge.
+config.py - REGIME 2: no hard floor + soft empty-hub penalty (-30), 20 km range, 1-hour charge.
 Self-contained for reproduction: paths point at ../data (held-out days + forecast) and ./models.
 Only the REGIME-SPECIFIC block differs between the three regime folders; everything below is shared.
 """

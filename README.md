@@ -1,106 +1,97 @@
 # Battery-Constrained Drone Dispatch with Double DQN
 
-**A transfer study from city-scale taxi dispatching — Master's course project in
-Reinforcement Learning.**
+Master's course project in Reinforcement Learning. We take the Double-DQN taxi-dispatch
+method of COX (Liu, Li & Wu 2022, IEEE T-ITS) and transfer it to drone delivery: a
+central dispatcher assigns 72 drones (9 hubs) to ~18,000 orders/day across Manhattan,
+driven by real NYC demand data. The novelty vs. taxis is a hard battery constraint -
+a drone sent beyond its battery is stranded and lost for hours.
 
-We take the Double-DQN dispatching method of **COX** (Liu, Li & Wu, 2022, IEEE T-ITS),
-which dispatches taxis at city scale, and transfer it to a structurally similar but
-physically different problem: dispatching a fleet of battery-limited delivery drones
-across Manhattan under real NYC demand. A central dispatcher decides, for each incoming
-order, which warehouse launches a drone (and, later, where the drone lands) — under a
-hard energy constraint taxis don't have: a drone sent on a trip beyond its battery is
-stranded and lost for hours.
+All models are pre-trained; every result re-runs with one command.
 
-The project asks two questions, in sequence:
+## Setup (once, ~2 minutes, Python 3.10-3.12)
 
-1. **How should a hard physical constraint be represented for a value-based learner?**
-   (Stage 1) — Answer: enforced in the action space, not encoded as a reward penalty.
-   As a soft penalty it is never learned (the agent either accepts strandings or freezes);
-   with action-masking the agent immediately learns a safe policy matching strong greedy.
-2. **Given the freedom to reposition, can the learned dispatcher beat a greedy
-   heuristic?** (Stages 2-3) — Answer: **no, and the why is the finding.** The task is
-   throughput-bound; greedy's shortest-trip rule conserves the scarce resources
-   (drone-time, battery) that anticipation spends. This holds even on synthetic data
-   built specifically so the demand hotspot moves predictably — a robust, mechanistically
-   verified negative result.
+Windows:
+```
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+macOS/Linux: the same with `python3` and `source venv/bin/activate`.
 
-## Quick start (no training needed — trained models ship with the repo)
+## Explore
 
-```bash
-bash setup.sh                    # once: venv + dependencies (Python 3.10+, CPU is fine)
-
-bash run_stage1.sh               # fixed base: DDQN vs baselines on the test day  (~2 min)
-bash run_stage2.sh regime3       # dynamic hubs, real data, scarcity regime      (~15 min)
-bash run_stage3.sh experiment2   # dynamic hubs, moving synthetic demand         (~15 min)
+The visual tour (recommended) - tabs for the story and each experiment, charts, the
+recorded result grids, and a "Run it live" button:
+```
+streamlit run app.py
 ```
 
-Every run evaluates the shipped trained models on held-out test days and prints the same
-tables reported below. `run_stage2.sh all` / `run_stage3.sh all` reproduce everything.
+Or from the terminal:
+```
+python run.py stage1                # the constraint study           (~5 min)
+python run.py stage2 regime3       # real data, scarcity            (~15 min)
+python run.py stage3 experiment2   # moving demand, scarcity        (~15 min)
+python run.py all                  # everything
+```
+Runs print progress line by line, end with the mean ± std tables shown below, and write
+`results_reproduced.csv` next to the recorded `validation.csv` so you can diff them.
 
-## The three stages
+## What the project found
 
-| | folder | world | data | outcome |
-|---|---|---|---|---|
-| 1 | `stage1_fixed_base/` | drones return to their own hub | real Manhattan (20% sample) | masked DDQN ties strong greedy with zero strandings (69.7 vs 69.9 at 1 h charge; shipped 2 h-charge model: 62.4 vs 63.0); soft penalty fails (31.5% / 13.0%) |
-| 2 | `stage2_dynamic_hubs/` | drones choose their landing hub (82 actions, demand forecast in state) | real Manhattan | abundant: DDQN edges greedy (+1.3..+1.7) but ties random; **scarcity: beats random (+2.6), loses to greedy (-1.7)** |
-| 3 | `stage3_synthetic/` | same as stage 2 | synthetic, hotspot moves through the day | abundant: three-way tie; **scarcity: beats random (+1.5), still loses to greedy (-3.4)** |
+Stage 1 (fixed hubs) asks how a hard constraint should be represented. As a reward
+penalty, battery safety is never learned - the agent either accepts strandings (31.5%
+served) or freezes (13.0%). Enforced by action-masking, it immediately matches the
+strong greedy baseline with zero strandings. Lesson: enforce hard constraints in the
+action space, don't price them into the reward.
 
-Stages 2-3 report mean ± std over 5 seeds x 4 held-out days, with Welch t-tests. Each
-regime/experiment folder contains its trained models, its config, the originally recorded
-`validation.csv` grid, and a one-command `run.sh`.
+Stages 2-3 free the drones (the agent picks each landing hub and sees a demand
+forecast) and ask whether learning beats a greedy heuristic. It beats random clearly
+under scarcity, edges greedy under abundance - but whenever resources are scarce,
+myopic greedy wins, even on synthetic data built so the demand hotspot moves
+predictably. The verified reason: the task is throughput-bound, and shortest trips
+conserve drone-time and battery better than anticipatory repositioning. A robust
+negative result; the remedy (fleet-level repositioning on a slower clock, closer to
+what COX's taxis could do) is future work.
 
-## Headline results (served % = orders delivered in time)
+Served % (5 seeds x 4 held-out days):
 
-| setting | DDQN | greedy-nearest | random |
+| setting | DDQN | greedy | random |
 |---|---|---|---|
-| stage 2, abundant (floor=4, 20 km, 1 h) | **79.3 ± 5.5** | 77.6 | 79.7 |
-| stage 2, abundant (no floor, 20 km, 1 h) | **81.4 ± 5.1** | 80.1 | 81.9 |
-| stage 2, scarcity (40 km, 4 h charge) | 67.9 ± 3.7 | **69.6** | 65.3 |
-| stage 3, abundant (moving demand) | 77.5 ± 1.0 | 77.8 | 77.6 |
-| stage 3, scarcity (moving demand) | 57.0 ± 0.5 | **60.4** | 55.5 |
+| stage 2 - abundant, hard floor | 79.3 ± 5.5 | 77.6 | 79.7 |
+| stage 2 - abundant, no floor | 81.4 ± 5.1 | 80.1 | 81.9 |
+| stage 2 - scarcity | 67.9 ± 3.7 | **69.6** | 65.3 |
+| stage 3 - moving demand, abundant | 77.5 ± 1.0 | 77.8 | 77.6 |
+| stage 3 - moving demand, scarcity | 57.0 ± 0.5 | **60.4** | 55.5 |
 
-The full grids, figures, and the complete narrative (including the verified mechanism for
-*why* greedy wins) are in `results/`.
+Stage 1 shipped model: DDQN 62.4 vs greedy 63.0, zero strandings (earlier 1 h-charge
+iteration: 69.7 vs 69.9; logs in `results/stage1_iteration_logs/`).
 
-## Repository map
+## Folder map
 
 ```
-submission/
-├── README.md                  <- you are here
-├── setup.sh                   one-time environment setup
-├── run_stage{1,2,3}.sh        one command per stage
-├── requirements.txt           pinned versions the models were trained/evaluated with
-│
-├── stage1_fixed_base/         code + model + test day for the constraint study
-├── stage2_dynamic_hubs/       shared code + data + 3 regime folders (models inside)
-├── stage3_synthetic/          shared code + synthetic data + 2 experiment folders
-│
-├── results/                   SUMMARY.csv, FULL_STORY.md (the complete narrative), figures/
-└── presentation/              final slide deck + project abstract
+app.py                   the visual tour
+run.py                   one command per result
+stage1_fixed_base/       the constraint study
+stage2_dynamic_hubs/     free drones, real data (3 regime folders)
+stage3_synthetic/        free drones, moving demand (2 experiments)
+results/                 FULL_STORY.md, SUMMARY.csv, figures/
+presentation/            slide deck + abstract
 ```
 
-Each stage folder has its own README explaining the formulation, the files, and the
-expected numbers; each regime/experiment folder has a short README with its exact
-expected table.
+You never need to open the stage folders to run anything. If you do, the pattern is
+always the same: `shared/` holds the code (engine, Gym env, DDQN agent, baselines,
+evaluation script), each scenario folder holds a `config.py` (the only thing that
+differs between scenarios), 5 trained models, and its recorded `validation.csv`.
 
-## Notes on reproducibility
+## Notes
 
-- DDQN evaluation is deterministic (eps = 0 in stages 2-3), so those numbers reproduce
-  to the decimal; random-policy numbers use fixed seeds.
-- The shipped `validation.csv` files are the original recorded grids — reproduced runs
-  can be diffed against them line by line (`results_reproduced.csv`).
-- Raw NYC TLC parquet data (~50 MB) is not shipped; the processed evaluation CSVs are.
-  `data_prep.py` scripts document (and can regenerate) the full pipeline.
-- Stage 1's four-iteration study: the shipped model is the final (2 h charge) training;
-  the earlier iterations' evaluation logs ship in `results/stage1_iteration_logs/`.
-- Training code ships for reference (`train.py` in each stage), but nothing needs
-  retraining: every reported model is included (~100 KB each).
-- `requirements.txt` pins the exact versions used (needs Python 3.10-3.12). On a newer
-  Python, installing the current latest `torch numpy pandas gymnasium pyarrow` works
-  too — evaluation is deterministic argmax, so the numbers are unaffected.
+- DDQN evaluation is deterministic (eps = 0), so numbers reproduce to the decimal;
+  the random baseline uses fixed seeds.
+- Training code ships for reference (`train.py`) but never needs to run. The raw NYC
+  parquet (~50 MB) is not shipped; the processed evaluation CSVs are, and `data_prep.py`
+  documents the pipeline.
+- On Python newer than 3.12, install the latest `torch numpy pandas gymnasium pyarrow
+  streamlit` instead of the pinned versions - results are unaffected.
 
-## Source paper
-
-Liu, Z., Li, J., & Wu, K. (2022). *Context-Aware Taxi Dispatching at City-Scale Using
-Deep Reinforcement Learning.* IEEE Transactions on Intelligent Transportation Systems.
-(Double DQN: van Hasselt, Guez & Silver, 2016. DQN: Mnih et al., 2015.)
+References: Liu, Li & Wu (2022), IEEE T-ITS · van Hasselt et al. (2016), Double DQN ·
+Mnih et al. (2015), DQN.

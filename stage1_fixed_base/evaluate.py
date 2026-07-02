@@ -1,5 +1,5 @@
 """
-evaluate.py — final scoring.
+evaluate.py - final scoring.
 
 Runs every policy (random, the greedy variants, and the trained DDQN) on the SAME held-out
 test day and prints a head-to-head comparison. Answers: does the learned dispatcher beat greedy?
@@ -32,7 +32,8 @@ def make_ddqn_policy(agent):
 def evaluate_on_day(day_df, policies):
     """Run each policy on one day's orders; return {name: metrics}."""
     out = {}
-    for name, pol in policies.items():
+    for i, (name, pol) in enumerate(policies.items(), 1):
+        print(f"  [{i}/{len(policies)}] running {name} ...", flush=True)
         env = DroneDeliveryEnv(day_df)          # fresh env, identical order stream
         out[name] = run_policy(env, pol)
     return out
@@ -60,8 +61,8 @@ def main():
         agent.load(args.model)
         ddqn_label = f"DDQN (trained: {args.model.split('/')[-1]})"
     except FileNotFoundError:
-        ddqn_label = "DDQN (UNTRAINED — no model found)"
-        print(f"!! {args.model} not found — evaluating an untrained net (run train.py first)\n")
+        ddqn_label = "DDQN (UNTRAINED - no model found)"
+        print(f"!! {args.model} not found - evaluating an untrained net (run train.py first)\n")
 
     policies = {
         "random": Random(seed=C.SEED),
@@ -99,7 +100,7 @@ def main():
     print("\n--- verdict ---")
     print(f"DDQN served {ddqn:.1f}%  vs  battery-aware greedy {greedy:.1f}%  "
           f"({'BEATS' if ddqn > greedy else 'matches' if abs(ddqn-greedy) < 1 else 'below'} greedy)")
-    print(f"DDQN stranded {ddqn_str}  (battery safety {'learned ✓' if ddqn_str <= 5 else 'NOT learned ✗'})")
+    print(f"DDQN stranded {ddqn_str}  (battery safety {'learned' if ddqn_str <= 5 else 'NOT learned'})")
 
 
 if __name__ == "__main__":

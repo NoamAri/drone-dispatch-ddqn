@@ -1,5 +1,5 @@
 """
-baselines.py (movable version) — non-learning reference policies.
+baselines.py (movable version) - non-learning reference policies.
 
 Each returns an 82-action index and obeys the same floor + cap rules as the agent
 (via the env's action_mask), so the comparison is fair.
@@ -7,7 +7,7 @@ Each returns an 82-action index and obeys the same floor + cap rules as the agen
   random-movable        random valid (source, dest)
   greedy-return-source  serve from nearest feasible source, return HOME (= fixed-base behaviour)
   greedy-return-nearest serve from nearest feasible source, return to the hub nearest
-                        the delivery — the strongest baseline, THE BAR to beat
+                        the delivery - the strongest baseline, THE BAR to beat
   all-hold              never dispatch (reward-wiring sanity check)
 """
 import numpy as np

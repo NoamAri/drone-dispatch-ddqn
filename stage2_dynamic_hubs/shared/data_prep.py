@@ -1,10 +1,10 @@
 """
-data_prep.py (movable version) — build the demand-forecast table for anticipation.
+data_prep.py (movable version) - build the demand-forecast table for anticipation.
 
-INCLUDED FOR REFERENCE — the finished demand_forecast.csv already ships in data/, so this
+INCLUDED FOR REFERENCE - the finished demand_forecast.csv already ships in data/, so this
 never needs to run to reproduce the results. It exists so the forecast's construction is
 transparent: the order CSVs are reused from the fixed-base pipeline (stage 1's data_prep.py,
-they're drone-independent), and this script adds only the new piece — demand_forecast.csv,
+they're drone-independent), and this script adds only the new piece - demand_forecast.csv,
 the per-slot, per-hub expected demand the agent uses to pre-position.
 
 Definition: attribute each TRAIN order to its nearest hub (argmin of dist_hub_*), then

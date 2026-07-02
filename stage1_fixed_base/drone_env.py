@@ -1,5 +1,5 @@
 """
-drone_env.py — Gymnasium wrapper around the simulation engine.
+drone_env.py - Gymnasium wrapper around the simulation engine.
 
 Turns the slot-based engine into the standard RL loop the agent expects.
 KEY IDEA: one env.step() = one ORDER decision (oldest pending order first).
@@ -121,7 +121,7 @@ class DroneDeliveryEnv(gym.Env):
         return np.concatenate(parts).astype(np.float32)
 
     def action_mask(self):
-        """Battery-feasible action mask — the hard-constraint enforcement at the heart of the
+        """Battery-feasible action mask - the hard-constraint enforcement at the heart of the
         study. A hub is valid only if its best free drone can complete the round trip for the
         CURRENT order, so the agent can never choose a dispatch that would strand. 'wait' is
         always valid. (Only the learned agent consults this mask; the baselines use their own

@@ -1,5 +1,5 @@
 """
-engine.py (movable version) — pure simulation, drones may finish at a CHOSEN hub.
+engine.py (movable version) - pure simulation, drones may finish at a CHOSEN hub.
 
 Extends the fixed-base engine with free-roaming returns + two guardrails:
   - coverage floor : a hub with <= COVERAGE_FLOOR idle drones must send drones home (no empty hubs)
@@ -7,7 +7,7 @@ Extends the fixed-base engine with free-roaming returns + two guardrails:
 Occupancy is DERIVED from the drone arrays (no separate counters), so reservations are automatic:
 a drone in flight toward hub h (d_avail>t, d_dest==h) is counted as inbound to h.
 
-No RL here — the Gymnasium wrapper and the 82-action encoding live in drone_env.py.
+No RL here - the Gymnasium wrapper and the 82-action encoding live in drone_env.py.
 """
 import math
 import numpy as np

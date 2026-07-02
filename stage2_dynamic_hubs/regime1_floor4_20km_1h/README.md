@@ -1,11 +1,11 @@
-# Regime 1 — hard coverage floor = 4 · 20 km range · 1 h charge
+# Regime 1 - hard coverage floor = 4 · 20 km range · 1 h charge
 
 The first validated movable regime. A hard rule keeps every hub stocked (a hub with <=4 idle drones
 must send drones home), so fleet distribution is *guaranteed* by the environment.
 
-## Run it (after `bash ../../setup.sh` once)
-```bash
-bash run.sh
+## Run it (from the repo root, after the one-time setup in the main README)
+```
+python run.py stage2 regime1
 ```
 Loads the 5 saved models, evaluates each on the 4 held-out days (Jan 26/29/30/31) at eps=0, runs the
 baselines, and prints a mean +/- std table. ~10-15 min on a laptop CPU. Writes `results_reproduced.csv`.

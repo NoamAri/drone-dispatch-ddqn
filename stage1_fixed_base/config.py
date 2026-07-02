@@ -1,5 +1,5 @@
 """
-config.py — single source of truth for the drone-dispatch environment and the DDQN agent.
+config.py - single source of truth for the drone-dispatch environment and the DDQN agent.
 Every physical constant, reward, and hyperparameter lives here; change a knob here and it
 changes everywhere.
 """
@@ -71,7 +71,7 @@ REWARD = dict(
     expired=-5.0,
     stranded=STRANDED_PENALTY,
 )
-# the agent is trained on rewards scaled by this factor (numerical stability — keeps
+# the agent is trained on rewards scaled by this factor (numerical stability - keeps
 # Q-values small). Metrics (revenue, 'reward') are reported in RAW units.
 REWARD_SCALE = 0.1
 

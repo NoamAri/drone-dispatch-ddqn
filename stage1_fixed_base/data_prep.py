@@ -1,19 +1,19 @@
 """
-data_prep.py — turn raw NYC TLC trips into ready-to-use drone-delivery orders.
+data_prep.py - turn raw NYC TLC trips into ready-to-use drone-delivery orders.
 
 Each taxi trip -> one delivery order, keeping only the neutral facts the env needs:
   WHEN it appears (pickup time -> slot), WHERE it's delivered (dropoff zone + x,y),
   and the straight-line DISTANCE from that address to each of the 9 hubs.
-The data does NOT pick a warehouse — that's the agent's decision.
+The data does NOT pick a warehouse - that's the agent's decision.
 
 NOTE: this script only matters if you want to rebuild the order CSVs from the raw
-TLC parquet (not shipped with the repo — download yellow_tripdata_2024-01.parquet
+TLC parquet (not shipped with the repo - download yellow_tripdata_2024-01.parquet
 from the NYC TLC site into data/ first). The processed test_orders.csv is already
 committed, so evaluation works without ever running this.
 
 Outputs (to data/):
-  train_orders.csv  — 9 mid-week days (Jan 9-11, 16-18, 23-25 2024)
-  test_orders.csv   — 1 held-out day  (Jan 30 2024), never seen in training
+  train_orders.csv  - 9 mid-week days (Jan 9-11, 16-18, 23-25 2024)
+  test_orders.csv   - 1 held-out day  (Jan 30 2024), never seen in training
 """
 from pathlib import Path
 import numpy as np

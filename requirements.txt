@@ -4,3 +4,6 @@ numpy==1.26.4
 pandas==2.3.3
 gymnasium==1.3.0
 pyarrow==24.0.0
+
+# for the visual app (streamlit run app.py) - any recent version works
+streamlit>=1.50

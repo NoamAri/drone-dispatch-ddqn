@@ -1,5 +1,5 @@
 """
-config.py — REGIME 3: no hard floor + empty penalty (-30), 40 km range, 4-hour charge (scarcity).
+config.py - REGIME 3: no hard floor + empty penalty (-30), 40 km range, 4-hour charge (scarcity).
 Self-contained for reproduction: paths point at ../data (held-out days + forecast) and ./models.
 Only the REGIME-SPECIFIC block differs between the three regime folders; everything below is shared.
 """
