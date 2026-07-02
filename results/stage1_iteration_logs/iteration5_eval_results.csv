@@ -1,0 +1,6 @@
+policy,served_pct,delivered,expired,stranded,revenue,reward
+greedy-battery-aware,63.0,11584,6778,0,115840.0,86400.3
+DDQN (trained: ddqn_best.pth),62.4,11487,6875,0,114870.0,84405.2
+greedy-strict,50.4,9282,8814,216,92820.0,40715.1
+greedy-aggressive,23.5,4326,13496,425,43260.0,-46569.8
+random,10.1,1857,15787,603,18570.0,-94262.8

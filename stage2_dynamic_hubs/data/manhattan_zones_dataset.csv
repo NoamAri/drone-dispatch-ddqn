@@ -1,0 +1,70 @@
+LocationID,Zone,x,y,demand_raw,demand_scaled,assigned_wh
+4,Alphabet City,5.963,3.758,50.0,5,Gramercy
+12,Battery Park,2.561,1.341,14.0,1,TriBeCa/Civic Center
+13,Battery Park City,2.405,2.155,576.0,58,TriBeCa/Civic Center
+24,Bloomingdale,6.591,12.542,237.0,24,Upper West Side North
+41,Central Harlem,8.04,12.588,205.0,20,Manhattanville
+42,Central Harlem North,9.177,15.146,97.0,10,Manhattanville
+43,Central Park,6.697,10.161,1463.0,146,Upper East Side North
+45,Chinatown,4.034,2.394,110.0,11,TriBeCa/Civic Center
+48,Clinton East,4.651,7.927,2095.0,210,Lincoln Square East
+50,Clinton West,4.082,8.642,416.0,42,Lincoln Square East
+68,East Chelsea,3.822,6.467,2404.0,240,East Chelsea
+74,East Harlem North,9.437,12.726,198.0,20,Manhattanville
+75,East Harlem South,8.775,10.911,680.0,68,Upper East Side North
+79,East Village,5.011,4.081,1293.0,129,Gramercy
+87,Financial District North,3.4,1.624,350.0,35,TriBeCa/Civic Center
+88,Financial District South,2.871,1.251,235.0,24,TriBeCa/Civic Center
+90,Flatiron,4.14,5.794,1287.0,129,East Chelsea
+100,Garment District,4.822,7.038,1580.0,158,Midtown Center
+103,Governor's Island/Ellis Island/Liberty Island,0.0,0.036,0.0,0,TriBeCa/Civic Center
+104,Governor's Island/Ellis Island/Liberty Island,0.439,1.053,0.0,0,TriBeCa/Civic Center
+105,Governor's Island/Ellis Island/Liberty Island,2.436,0.0,0.0,0,TriBeCa/Civic Center
+107,Gramercy,5.198,5.185,1763.0,176,Gramercy
+113,Greenwich Village North,4.359,4.652,1167.0,117,Gramercy
+114,Greenwich Village South,4.125,4.178,744.0,74,Gramercy
+116,Hamilton Heights,8.025,15.316,63.0,6,Manhattanville
+120,Highbridge Park,9.661,17.198,1.0,0,Manhattanville
+125,Hudson Sq,3.116,3.97,373.0,37,TriBeCa/Civic Center
+127,Inwood,10.826,19.168,12.0,1,Manhattanville
+128,Inwood Hill Park,10.496,20.508,0.0,0,Manhattanville
+137,Kips Bay,6.08,5.316,1278.0,128,Gramercy
+140,Lenox Hill East,7.608,8.207,2783.0,278,Lenox Hill West
+141,Lenox Hill West,7.237,8.397,2331.0,233,Lenox Hill West
+142,Lincoln Square East,5.364,9.029,3354.0,335,Lincoln Square East
+143,Lincoln Square West,4.708,9.593,1184.0,118,Lincoln Square East
+144,Little Italy/NoLiTa,4.15,3.438,496.0,50,TriBeCa/Civic Center
+148,Lower East Side,4.611,3.138,321.0,32,TriBeCa/Civic Center
+151,Manhattan Valley,6.315,12.145,740.0,74,Upper West Side North
+152,Manhattanville,7.57,14.396,70.0,7,Manhattanville
+153,Marble Hill,11.302,20.499,1.0,0,Manhattanville
+158,Meatpacking/West Village West,2.983,5.206,498.0,50,East Chelsea
+161,Midtown Center,5.782,7.523,5756.0,576,Midtown Center
+162,Midtown East,6.181,7.386,4510.0,451,Midtown Center
+163,Midtown North,5.663,8.39,2953.0,295,Lincoln Square East
+164,Midtown South,5.157,6.499,2249.0,225,Midtown Center
+166,Morningside Heights,6.939,13.4,507.0,51,Manhattanville
+170,Murray Hill,5.701,6.381,3018.0,302,Midtown Center
+186,Penn Station/Madison Sq West,4.545,6.504,3244.0,324,East Chelsea
+194,Randalls Island,10.137,11.309,1.0,0,Upper East Side North
+202,Roosevelt Island,8.073,7.969,4.0,0,Lenox Hill West
+209,Seaport,3.677,2.028,92.0,9,TriBeCa/Civic Center
+211,SoHo,3.684,3.72,436.0,44,TriBeCa/Civic Center
+224,Stuy Town/Peter Cooper Village,6.038,4.621,110.0,11,Gramercy
+229,Sutton Place/Turtle Bay North,6.885,7.305,1795.0,180,Midtown Center
+230,Times Sq/Theatre District,5.194,7.728,3473.0,347,Midtown Center
+231,TriBeCa/Civic Center,3.034,3.202,1198.0,120,TriBeCa/Civic Center
+232,Two Bridges/Seward Park,5.309,2.619,85.0,8,TriBeCa/Civic Center
+233,UN/Turtle Bay South,6.44,6.251,1246.0,125,Midtown Center
+234,Union Sq,4.703,5.474,2554.0,255,Gramercy
+236,Upper East Side North,7.487,10.023,5173.0,517,Upper East Side North
+237,Upper East Side South,6.768,8.712,5132.0,513,Lenox Hill West
+238,Upper West Side North,6.058,11.369,2204.0,220,Upper West Side North
+239,Upper West Side South,5.29,10.525,2647.0,265,Upper West Side North
+243,Washington Heights North,9.137,18.587,17.0,2,Manhattanville
+244,Washington Heights South,8.654,16.974,69.0,7,Manhattanville
+246,West Chelsea/Hudson Yards,3.184,6.673,1385.0,138,East Chelsea
+249,West Village,3.609,4.864,1388.0,139,Gramercy
+261,World Trade Center,2.687,1.937,327.0,33,TriBeCa/Civic Center
+262,Yorkville East,8.639,9.813,1569.0,157,Upper East Side North
+263,Yorkville West,8.073,9.885,1803.0,180,Upper East Side North
