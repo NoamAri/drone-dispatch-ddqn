@@ -8,20 +8,19 @@ a drone sent beyond its battery is stranded and lost for hours.
 
 All models are pre-trained; every result re-runs with one command.
 
-## Setup (once, ~2 minutes, Python 3.10-3.12)
+## Setup (once, ~2 minutes)
 
-Windows:
 ```
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 ```
-macOS/Linux: the same with `python3` and `source venv/bin/activate`.
 
 ## Explore
 
-The visual tour (recommended) - tabs for the story and each experiment, charts, the
-recorded result grids, and a "Run it live" button:
+The visual tour (recommended): tabs for the story and each experiment, charts, the
+recorded result grids, a live hour-by-hour map of every delivery day, and a
+"Run it live" button:
 ```
 streamlit run app.py
 ```
@@ -90,8 +89,6 @@ differs between scenarios), 5 trained models, and its recorded `validation.csv`.
 - Training code ships for reference (`train.py`) but never needs to run. The raw NYC
   parquet (~50 MB) is not shipped; the processed evaluation CSVs are, and `data_prep.py`
   documents the pipeline.
-- On Python newer than 3.12, install the latest `torch numpy pandas gymnasium pyarrow
-  streamlit` instead of the pinned versions - results are unaffected.
 
 References: Liu, Li & Wu (2022), IEEE T-ITS · van Hasselt et al. (2016), Double DQN ·
 Mnih et al. (2015), DQN.

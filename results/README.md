@@ -14,6 +14,9 @@ Everything the project measured, in one place.
 - **`stage1_iteration_logs/`** - the recorded evaluation results of stage 1's iteration
   study (#2 soft penalty, #3 harsh penalty, #4 action-masking @1 h charge, #5 masking
   @2 h charge - the shipped model).
+- **`orders_explorer.html`** - a self-contained interactive map of all delivery days
+  (real + synthetic), browsable hour by hour. Embedded in the app's "Explore the data"
+  tab; also opens directly in any browser.
 
 To regenerate any 5-seed number, run the matching command from the repo root
 (`python run.py stage2 regime1..3`, `python run.py stage3 experiment1..2`) and compare
