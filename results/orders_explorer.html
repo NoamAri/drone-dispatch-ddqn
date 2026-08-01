@@ -156,10 +156,10 @@ function renderBars(){
   const m=meta(), bars=document.getElementById("bars"), mx=Math.max(...m.hourly);
   bars.innerHTML="";
   m.hourly.forEach((v,h)=>{ const b=document.createElement("div"); b.className="bar"+(!allday&&h===hour?" cur":"");
-    b.style.height=(8+92*v/mx)+"%"; b.title=`${String(h).padStart(2,"0")}:00 — ${v.toLocaleString()} orders`;
+    b.style.height=(8+92*v/mx)+"%"; b.title=`${String(h).padStart(2,"0")}:00 - ${v.toLocaleString()} orders`;
     b.addEventListener("click",()=>{ setAllday(false); hour=h; document.getElementById("hour").value=h; render(); });
     bars.appendChild(b); });
-  document.getElementById("barTitle").textContent=`Orders by hour — ${m.wd} ${day.slice(5)}`;
+  document.getElementById("barTitle").textContent=`Orders by hour - ${m.wd} ${day.slice(5)}`;
 }
 function setAllday(on){ allday=on; document.getElementById("allday").classList.toggle("on",on); }
 function updateLegend(){ document.getElementById("lgmax").textContent=VMAX+"+"; document.getElementById("lgmid").textContent=Math.round(VMAX/2); }

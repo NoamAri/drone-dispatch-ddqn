@@ -12,7 +12,10 @@ All models are pre-trained; every result re-runs with one command.
 
 ```
 python -m venv venv
-venv\Scripts\activate
+
+source venv/bin/activate     # macOS / Linux
+venv\Scripts\activate        # Windows
+
 pip install -r requirements.txt
 ```
 
@@ -61,6 +64,10 @@ Served % (5 seeds x 4 held-out days):
 | stage 2 - scarcity | 67.9 ± 3.7 | **69.6** | 65.3 |
 | stage 3 - moving demand, abundant | 77.5 ± 1.0 | 77.8 | 77.6 |
 | stage 3 - moving demand, scarcity | 57.0 ± 0.5 | **60.4** | 55.5 |
+
+The spread is the standard deviation over all 20 seed-day pairs, so it reflects
+day-to-day demand variation more than run-to-run noise. Across seeds the agent is much
+tighter: 0.4, 1.5, 0.2, 0.8 and 0.4 points for the five rows above, in order.
 
 Stage 1 shipped model: DDQN 62.4 vs greedy 63.0, zero strandings (earlier 1 h-charge
 iteration: 69.7 vs 69.9; logs in `results/stage1_iteration_logs/`).
